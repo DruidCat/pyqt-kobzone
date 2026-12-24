@@ -1,4 +1,4 @@
-﻿import QtQuick //2.15
+import QtQuick //2.15
 //import QtQuick.Handlers//Не требуется в Qt 6.2+
 
 Item {
@@ -19,6 +19,7 @@ Item {
     //Настройки.
     height: tapHeight
     width: tapWidth
+    opacity: 1
     //Сигналы.
 	signal clicked();
     //Функции.

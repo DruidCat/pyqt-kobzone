@@ -1,8 +1,9 @@
-﻿import QtQuick //2.15
+import QtQuick //2.15
 //import QtQuick.Handlers//Не требуется в Qt 6.2+
 
 Item {
     id: root
+	property real rlOpacity: 1//Сквозная прозрачность виджета (приложение задаёт извне).
     //Свойства.
 	property int ntWidth: 2
 	property int ntCoff: 8
@@ -19,6 +20,7 @@ Item {
     //Настройки.
     height: tapHeight
     width: tapWidth
+    opacity: 1
     //Сигналы.
 	signal clicked();
     //Функции.

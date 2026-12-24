@@ -1,4 +1,4 @@
-﻿import QtQuick //2.15
+import QtQuick //2.15
 //import QtQuick.Handlers//Не требуется в Qt 6.2+
 
 Item {
@@ -13,13 +13,14 @@ Item {
     property bool enabled: true//true - активирована, false - деактивированна кнопка.
     property bool pressed: tphKnopkaInfo.pressed//true - нажали false - не нажали
     property bool isInvers: false//true - радиус 0, false - root.width/4
-	property bool isBig: false//true - большой, false - маленький 
+	property bool isBig: false//true - большой, false - маленький
     //property bool pressed: maKnopkaInfo.pressed//true - нажали false - не нажали
     property real tapHeight: ntWidth*ntCoff//Высота зоны нажатия пальцем или мышкой
     property real tapWidth: ntWidth*ntCoff//Ширина зоны нажатия пальцем или мышкой
     //Настройки.
     height: tapHeight
     width: tapWidth
+	opacity: 1
     //Сигналы.
 	signal clicked();
     //Функции.

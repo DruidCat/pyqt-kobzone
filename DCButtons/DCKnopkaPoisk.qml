@@ -1,4 +1,5 @@
-﻿import QtQuick //2.15
+import QtQuick //2.15
+import QtQuick.Layouts//Размеры слота в Row/ColumnLayout.
 //import QtQuick.Handlers//Не требуется в Qt 6.2+
 
 Item {
@@ -18,6 +19,10 @@ Item {
     //Настройки.
     height: tapHeight
     width: tapWidth
+    opacity: 1
+    //Без этого layout даёт нулевой слот и иконка наезжает на соседей.
+    Layout.preferredWidth: tapWidth
+    Layout.preferredHeight: tapHeight
     //Сигналы.
 	signal clicked();
     //Функции.
