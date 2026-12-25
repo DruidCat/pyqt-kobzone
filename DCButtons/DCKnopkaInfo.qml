@@ -3,7 +3,6 @@ import QtQuick //2.15
 
 Item {
     id: root
-	property real rlOpacity: 1//Сквозная прозрачность виджета (приложение задаёт извне).
     //Свойства.
 	property int ntWidth: 2
 	property int ntCoff: 8
