@@ -54,6 +54,8 @@ Item {
         width: height
         anchors.centerIn: root
 
+		//Большой круг линзы: КОЛЬЦО - серединка прозрачная, фон страницы просвечивает
+		//сквозь стекло, и силуэт читается как лупа на любом фоне (issue #391).
 		Rectangle {
             id: rctKrugBolshoi
             z: 1
@@ -62,7 +64,9 @@ Item {
             anchors.top: tmKnopkaPoisk.top
             anchors.left: tmKnopkaPoisk.left
 
-            color: {
+            color: "transparent"//Серединка линзы не закрашивается никогда
+            border.width: Math.max(2, Math.round(width/6))//Толщина ободка линзы
+            border.color: {
                 if(root.enabled)//Если активирована кнопка, то...
                     tphKnopkaPoisk.pressed ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
                     //maKnopkaPoisk.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
