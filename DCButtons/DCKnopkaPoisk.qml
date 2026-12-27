@@ -8,7 +8,9 @@ Item {
 	property int ntWidth: 2
 	property int ntCoff: 8
 	property color clrKnopki: "grey"
-    property color clrFona: "white"
+	//Цвет внутреннего круга линзы: прозрачный, просвечивает фон кнопки - иначе
+	//лупа на тёмном фоне выглядит просто жёлтым кругом (issue #391).
+	property color clrFona: "transparent"
     property real minDarker: 0.7//Миннимальная затемнённость кнопки, когда она не активная.
     property real maxDarker: 1.3//Максимальная затемнённость кнопки, когда она нажата.
     property bool enabled: true//true - активирована, false - деактивированна кнопка.
