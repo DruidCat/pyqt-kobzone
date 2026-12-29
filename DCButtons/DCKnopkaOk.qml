@@ -21,11 +21,23 @@ Item{
     //Сигналы.
     signal clicked();
     //Функции. 
+    //Экранная клавиатура Android набирает последнее слово в preedit-буфер и не
+    //успевает передать его в text до клика ОК: значение сохранялось без конца
+    //или пустым. Вставляем preedit в поле до обработки клика (#805).
+    function fnCommitPreedit() {
+        var itm = Window.window ? Window.window.activeFocusItem : null//Активное поле
+        if (itm && itm.preeditText) {//Если поле в наборе с preedit, то...
+            var pos = itm.cursorPosition//Текущая позиция курсора
+            itm.insert(pos, pos, itm.preeditText)//Вставляем набираемое слово
+            Qt.inputMethod.reset()//Сбрасваем preedit-буфер клавиатуры
+        }
+    }
     //Для Авроры комментируем TapHandler, расскомментируем MouseArea и наоборот.
     TapHandler {//Обработка нажатия, замена MouseArea с Qt5.10
         id: tphKnopkaOk
 		enabled: root.enabled
         onTapped: {
+            fnCommitPreedit()//Коммит набора до чтения значений формой.
             if(root.enabled)//Если активирована кнопка, то...
                 root.clicked();//Обрабатываем клик.
         }
@@ -36,6 +48,7 @@ Item{
         anchors.fill: root
 		enabled: root.enabled
         onClicked: {
+            fnCommitPreedit()//Коммит набора до чтения значений формой (#805).
             if(root.enabled)//Если активирована кнопка, то...
                 root.clicked();//Обрабатываем клик.
         }
