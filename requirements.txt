@@ -26,3 +26,7 @@ pypdf
 # Залогиньтесь:
 #	hf auth login
 # Вставьте токен когда попросит, при печатании токена не видно будет букв
+
+# Зависимости тестов (venv/bin/python -X dev -m pytest).
+pytest
+pytest-qt
