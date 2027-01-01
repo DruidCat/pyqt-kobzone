@@ -14,7 +14,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 # Пути: корень репозитория и DCScripts (модули импортируются плоскими именами,
 # как это делает приложение).
-KORNE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+KORNE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 for put in (KORNE, os.path.join(KORNE, "DCScripts")):
     if put not in sys.path:
         sys.path.insert(0, put)
